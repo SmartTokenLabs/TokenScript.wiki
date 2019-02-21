@@ -1,3 +1,8 @@
+The standard guides for both platforms:
+
+* iOS Human Interface Guidelines. Start with Bars in [HIG](https://developer.apple.com/design/human-interface-guidelines/ios/overview/themes/)
+* Material Design for Android. Start with bottom App bars at [Material Design](https://material.io/design/components/app-bars-bottom.html)
+
 ```
            Nav/Navigation bar                                                     
                                                                                   
