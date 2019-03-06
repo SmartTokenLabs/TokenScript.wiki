@@ -78,7 +78,7 @@ And git will combine `0x0a3` and `0x0a4` into `0x0a2`, i.e. "squashing" them tog
 You can also reorder commits (by just reorganising the lines around). This is especially useful if, while you are working on a feature, you realize that you can make a related change that can be submitted as a standalone PR.
 
 ### Why?
-Cleaner history, keeping commits atomic
+Cleaner history, keeping commits atomic. You may end up with 1 or more commits (ideally 1 or at most a few for each PR), but each commit should be atomic.
 
 # Forced Push
 If you have pushed to a remote repo and then rebase your local branch, you'd have to force push to the remote repo to get the changes in:
