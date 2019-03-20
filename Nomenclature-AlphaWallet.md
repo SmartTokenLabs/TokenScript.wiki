@@ -9,7 +9,7 @@
 │ │                              │  │                                             
 │ │                              │  │                                             
 │ │                              │  │                                             
-│ │                              │  │  ┌───────── A token card                    
+│ │                              │  │  ┌───────── A tokenIconified                 
 │ └──────────────────────────────┘  │  │                                          
 │ ┌──────────────────────────────┐  │  │                                          
 │ │ 191 FIFA Tickets (TEST)      │  │  │                                          
@@ -32,7 +32,7 @@
                   │                                                               
                   │                                                               
                   │                                                               
-                  │  Tap a token card                                             
+                  │  Tap a tokenIconified                                             
                   │                                                               
                   │                                                               
                   │                                                               
@@ -59,7 +59,7 @@
 │ │ Saint Petersburg Stadium     │  │  │                                          
 │ └──────────────────────────────┘  │  │                                          
 │                                   │  │                                          
-│                                   │  └────────  A token instance card           
+│                                   │  └────────  A tokenInstanceIconified          
 │                                   │                                             
 │                                   │                                             
 │                                   │                                             
