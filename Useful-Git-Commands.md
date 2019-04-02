@@ -18,6 +18,8 @@ $ git rebase master
 
 Sometimes, git can't merge the commits automatically and it'll prompt you to resolve them manually. You'd usually usually use `git status` to see which files have merge conflicts, fix them manually (look for `<<<` and `>>>`), fix the conflicts, run `git add .` and then `git rebase --continue`. Sometimes you need to perform this manual merging process a few times depending on how many commits have to be replayed and have merge conflicts.
 
+It's useful to run this periodically when you are working on a major change.
+
 ### Why?
 1. You get to test how the branch will look like (with the latest commits from master) and make sure your changes work with those
 2. Cleaner single-path history in the git commit log, you avoid those "Merge branch 'master' of..." commits which makes it hard to see where a change was made.
