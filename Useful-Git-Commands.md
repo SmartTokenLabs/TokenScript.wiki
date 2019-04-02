@@ -1,5 +1,13 @@
 Imagine that you are working on a branch called: `wonderful-feature` which was forked from the `master` branch. You have added commits in `wonderful-feature`, and there are new commits in `master` (probably because another PR has been merged).
 
+# Table of Contents
+
+* [rebase master](#rebase-master)
+* [Pull Latest Commits into master While Working On Another Branch](#pull-latest-commits-into-master-while-working-on-another-branch)
+* [Rebase Your Branch](#rebase-your-branch)
+* [Forced Push](#forced-push)
+* [Commit as Another Person](#commit-as-another-person)
+
 # rebase master
 
 This command will point `wonderful-feature` to the `HEAD` of `master` (and thus getting all the new commits into `wonderful-feature`) then reapply the commits which you previously added in `wonderful-feature`, effectively getting your version of `wonderful-feature` up to date:
