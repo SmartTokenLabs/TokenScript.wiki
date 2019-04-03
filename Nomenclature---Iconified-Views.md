@@ -80,3 +80,13 @@
 └───────────────────────────────────┘        
 
 ```
+
+1. Wallet tab shows a list of tokenIconified. They are rendered natively, not using TokenScript (for now)
+2. Tap on tokenIconified, a list of tokenInstanceIconified is displayed. Each row is rendered with the contents of the token-card/view-iconified tag
+3. Tap on tokenInstanceIconified, tokenInstance is displayed. Each row is rendered with the contents of the token-card/view tag along with a row of buttons defined by the action tags
+4. Tap on a button and the contents of the action/view tag is rendered, along with ok/cancel buttons
+
+Alternative 3 and 4 with multi-selection:
+
+3. Tap and hold on any tokenInstanceIconified to go into multi-selection mode. Tap to select and the row of buttons are rendered in this same screen of tokenInstanceIconified.
+4. Tap on a button and the contents of the action/view tag is rendered, along with ok/cancel buttons
