@@ -9,13 +9,13 @@
 │ └──────────────────────────────┘  │
 │ ┌──────────────────────────────┐  │                                            
 │ │ 191 xDAI (xDAI)            ◀─┼──┼─────────── A tokenIconified                
-│ │                              │  │            view sourced from <token-card>'s <view-iconified>      
-│ │                              │  │                                             
+│ │                              │  │            view sourced from <token-card>'s
+│ │                              │  │            <view-iconified>
 │ └──────────────────────────────┘  │                 
 │ ┌──────────────────────────────┐  │                                             
 │ │ 3   Admission Tickets      ◀─┼──┼─────────── probably also tokenIconified                     
-│ └──────────────────────────────┘  │            but there is no way to customize it lik
-└─────────────────┼─────────────────┘                                             
+│ └──────────────────────────────┘  │            but there is no way to customize
+└─────────────────┼─────────────────┘            it
                   │                                                               
                   │                                                               
                   │  Tap a tokenIconified                                             
@@ -43,8 +43,8 @@
 │ └──────────────────────────────┘  │  │                                          
 │                                   │  │                                          
 │                                   │  └────────  A tokenInstanceIconified          
-│                                   │             view sourced from <token-card>'s <view-iconified>      
-│                                   │                                             
+│                                   │             view sourced from <token-card>'s
+│                                   │             <view-iconified>
 └─────────────────┼─────────────────┘                                             
                   │                                                               
                   │                                                               
@@ -59,10 +59,10 @@
 │ └──────────────────────────────┘  │  │                                          
 │                                   │  │                                          
 │   [enter] [transfer] [sell]       │  └────────  A tokenInstance          
-│                                   │             view sourced from <token-card>'s <view>                             
-│                                   │             Exactly 1 tokenInstance view is shown
-│                                   │             in this screen
-│                                   │                                             
+│                                   │             view sourced from <token-card>'s
+│                                   │             <view>
+│                                   │             Exactly 1 tokenInstance view is
+│                                   │             shown in this screen
 │                                   │                                             
 │                                   │                                             
 └─────────────────┼─────────────────┘                                             
@@ -75,8 +75,8 @@
 │                                   │                                             
 │                              ◀────┼──┐                                       
 │                                   │  └────────  A token action                                          
-│                                   │             view sourced from <action>'s <view>        
-│  [cancel]               [ ok ]    │                                             
+│                                   │             view sourced from <action>'s
+│  [cancel]               [ ok ]    │             <view>
 └───────────────────────────────────┘        
 
 ```
