@@ -60,8 +60,8 @@
 │                                   │  │                                          
 │   [enter] [transfer] [sell]       │  └────────  A tokenInstance          
 │                                   │             view sourced from <token-card>'s <view>                             
-│                                   │                                             
-│                                   │                                             
+│                                   │             Exactly 1 tokenInstance view is shown
+│                                   │             in this screen
 │                                   │                                             
 │                                   │                                             
 │                                   │                                             
@@ -89,4 +89,4 @@
 Alternative 3 and 4 with multi-selection:
 
 3. Tap and hold on any tokenInstanceIconified to go into multi-selection mode. Tap to select and the row of buttons are rendered in this same screen of tokenInstanceIconified.
-4. Tap on a button and the contents of the action/view tag is rendered, along with ok/cancel buttons
+4. Tap on a button and the contents of the action/view tag is rendered, along with ok/cancel buttons. i.e. tokenInstance view is skipped
