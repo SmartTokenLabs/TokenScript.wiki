@@ -1,0 +1,18 @@
+"default rendering" is the rendering of ERC20, ERC721 tokens when no tokenscript is shipped.
+
+Possible status of TokenScript files.
+
+| status | cause | developer treatment | UI treatment |
+|---------|----------|--------------|--------|
+| no tokenscript | token detected but no tokenscript file | no tokenscript to run for this token | default rendering is used |
+| verified & validated | signature verified, valid and supported | run the tokenscript for this token | green-label "as trustworthy as www.makerdao.com". If the certificate has expired, yellow-label "was as trustworthy as www.makerdao.com by xxxx"‡ |
+| signature verification failed | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. Caused by user debugging or hack. | do not run the tokenscript for this token | default rendering + label "invalid signature" |
+| not valid | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | an error banner says 'xxx.xml is not valid'. If in debug mode, the message is in **wallet screen**. Otherwise, the message is on the TokenIconified and TokenView† |
+| in an unsupported outdated format | signature verified, file valid against 𝑎 schema we know of (historical), but on the schema current app supports | attempt to download a new tokenscript; if fail, do not run the tokenscript for this token | use default rendering with a label that says the tokenscript is outdated |
+
+† In debug mode, if a TokenScript is broken, it's unknown which Token it is about. This situation happens a lot in debugging. When not in debugging, this happens if the wallet is updated and previous valid TokenScript is no longer valid. Because we know the TokenScript <--> Token matching relationship, we can display the message on Token.
+‡ If the SSL has an EV certificate, we may as well display the company name and link it to the website.
+
+One hyper-status
+
+- Is a debug file (xml) - potentially taking precedence over an existing tsml file on the user's mobile. a debug file might be not in working condition, or in an unsupported outdated format.
