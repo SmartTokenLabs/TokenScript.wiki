@@ -16,4 +16,7 @@ Possible status of TokenScript files.
 
 One hyper-status
 
-- Is a debug file (xml) - potentially taking precedence over an existing tsml file on the user's mobile. a debug file might be not in working condition, or in an unsupported outdated format.
+- Is a debug file (xml) - potentially taking precedence over an existing tsml file on the user's mobile. a debug file might be not in working condition, or in an unsupported outdated format. It might be rendered with a watermark:
+
+
+![brunei_10_2008-00-00_b24c_f](https://user-images.githubusercontent.com/548435/56740638-a87c3f80-67b4-11e9-913b-5eeacaab0012.jpg)
