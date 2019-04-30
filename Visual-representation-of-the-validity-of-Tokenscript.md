@@ -11,6 +11,16 @@ Possible status of TokenScript files.
 | bad TokenScript | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | an error banner says 'xxx.xml is not valid', the message is in **wallet screen**. If in debug mode,  with validation errors. |
 | old tokenscript | A tokenscript in an unsupported old namespace found in the app private storage. If, instead, it is found in the app directory in debug mode, treat it as "bad tokenscript" | ado not run the tokenscript for this token | use default rendering with a label that says the tokenscript is outdated. The label is clickable to let user try to upgrade it by enquiring the repo server |
 
+
+
+There are 3 types of UI.
+
+| Status | Treatment | 
+| --- | --- |
+| A token is rendered by a Tokenscript in working condition. | |
+| A token is rendered by default rendering. | give a label on the token (some labels are clickable) ||
+| A bad tokenscript is found. | give a message in the wallet (some messages can be quite long and shown in full when clicked | 
+
 † In debug mode, if a TokenScript is broken, it's unknown which Token it is about. This situation happens a lot in debugging. When not in debugging, this happens if the wallet is updated and previous valid TokenScript is no longer valid. Because we know the TokenScript <--> Token matching relationship, we can display the message on Token.
 ‡ If the SSL has an EV certificate, we may as well display the company name and link it to the website.
 
