@@ -20,7 +20,7 @@ There are 3 types of UI.
 | Type 0: A token is rendered by default rendering (ERC20 and ERC721) '𝑐𝑜𝑠 no tokenscript is found |  |
 | Type 1: A token is rendered by a Tokenscript in working condition. | give it a label if signed. give it a watermark if it is an XML file |
 | Type 2: A token is rendered by default rendering 'cos its tokenscript isn't in working condition | give a label on the token (some labels are clickable) ||
-| Type `'`: A bad tokenscript is found. | give a message in the wallet (some messages can be quite long and shown in full when clicked | 
+| Exception type: A bad tokenscript is found. | give a message in the wallet (some messages can be quite long and shown in full when clicked | 
 
 † In debug mode, if a TokenScript is broken, it's unknown which Token it is about. This situation happens a lot in debugging. When not in debugging, this happens if the wallet is updated and previous valid TokenScript is no longer valid. Because we know the TokenScript <--> Token matching relationship, we can display the message on Token.
 ‡ If the SSL has an EV certificate, we may as well display the company name and link it to the website.
