@@ -17,7 +17,7 @@ There are 3 types of UI.
 
 | Status | Treatment | cases |
 | --- | --- | ---- |
-| Type 0: A token is rendered by default rendering (ERC20 and ERC721) '𝑐𝑜𝑠 no tokenscript is found | 1 case |
+| Type 0: A token is rendered by default rendering (ERC20 and ERC721) '𝑐𝑜𝑠 no tokenscript is found | | normal |
 | Type 1: A token is rendered by a Tokenscript in working condition. | give it a label if signed. give it a watermark if it is found in the user-accessible directory. green-label "as trustworthy as www.makerdao.com". If the certificate has expired, yellow-label "was as trustworthy as www.makerdao.com by xxxx"‡| green-labeled, yellow-labeled, watermarked green labeled, watermared yellow labeled, no label, watermarked no label |
 | Type 2: A token is rendered by default rendering 'cos its tokenscript isn't in working condition | give a label on the token (some labels are clickable) | with label, with label clickable|
 | Exception type: A bad tokenscript is found. | give a message in the wallet (some messages can be quite long and shown in full when clicked | with a message "bad tokenscript: xxx", with a long message "tokenscript failed validation: xxxxxxxxxxxx |
