@@ -4,12 +4,12 @@ Possible status of TokenScript files.
 
 | status | cause | developer treatment | UI treatment |
 |---------|----------|--------------|--------|
-| no tokenscript | token detected but no tokenscript file | no tokenscript to run for this token | default rendering is used |
-| in working condition | for tsml: signature verified, validated; for xml: validated and no signature in it | run the tokenscript for this token | green-label "as trustworthy as www.makerdao.com". If the certificate has expired, yellow-label "was as trustworthy as www.makerdao.com by xxxx"‡ |
-| conflict tokenscript | a signature is found in tsml and an xml file is found, both file has the same origins that cover the token | do not run 𝑒𝑖𝑡ℎ𝑒𝑟 tokenscript for this token | default rendering + label "conflict tokenscript" |
-| bad signature | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. (Caused by user debugging or hack) | do not run the tokenscript for this token | default rendering + label "invalid signature" |
-| bad TokenScript | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | an error banner says 'xxx.xml is not valid', the message is in **wallet screen**. If in debug mode,  with validation errors. |
-| old tokenscript | A tokenscript in an unsupported old namespace found in the app private storage. If, instead, it is found in the app directory in debug mode, treat it as "bad tokenscript" | ado not run the tokenscript for this token | use default rendering with a label that says the tokenscript is outdated. The label is clickable to let user try to upgrade it by enquiring the repo server |
+| no tokenscript | token detected but no tokenscript file | no tokenscript to run for this token | Type 0 |
+| in working condition | for tsml: signature verified, validated; for xml: validated and no signature in it | run the tokenscript for this token | Type 1  |
+| conflict tokenscript | a signature is found in tsml and an xml file is found, both file has the same origins that cover the token | do not run 𝑒𝑖𝑡ℎ𝑒𝑟 tokenscript for this token | type 2: label "conflict tokenscript" |
+| bad signature | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. (Caused by user debugging or hack) | do not run the tokenscript for this token | type 2: label "invalid signature" |
+| bad TokenScript | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | exception type 'xxx.xml is not valid', the message is in **wallet screen**. If in debug mode,  with validation errors. |
+| old tokenscript | A tokenscript in an unsupported old namespace found in the app private storage. If, instead, it is found in the app directory in debug mode, treat it as "bad tokenscript" | do not run the tokenscript for this token | type 1: a label that says the tokenscript is outdated. The label is clickable to let user try to upgrade it by enquiring the repo server |
 
 
 
@@ -18,7 +18,7 @@ There are 3 types of UI.
 | Status | Treatment | 
 | --- | --- |
 | Type 0: A token is rendered by default rendering (ERC20 and ERC721) '𝑐𝑜𝑠 no tokenscript is found |  |
-| Type 1: A token is rendered by a Tokenscript in working condition. | give it a label if signed. give it a watermark if it is an XML file |
+| Type 1: A token is rendered by a Tokenscript in working condition. | give it a label if signed. give it a watermark if it is an XML file. green-label "as trustworthy as www.makerdao.com". If the certificate has expired, yellow-label "was as trustworthy as www.makerdao.com by xxxx"‡|
 | Type 2: A token is rendered by default rendering 'cos its tokenscript isn't in working condition | give a label on the token (some labels are clickable) ||
 | Exception type: A bad tokenscript is found. | give a message in the wallet (some messages can be quite long and shown in full when clicked | 
 
