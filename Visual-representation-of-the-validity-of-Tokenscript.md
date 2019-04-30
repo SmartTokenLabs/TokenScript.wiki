@@ -6,7 +6,8 @@ Possible status of TokenScript files.
 |---------|----------|--------------|--------|
 | no tokenscript | token detected but no tokenscript file | no tokenscript to run for this token | default rendering is used |
 | verified & validated | signature verified, valid and supported | run the tokenscript for this token | green-label "as trustworthy as www.makerdao.com". If the certificate has expired, yellow-label "was as trustworthy as www.makerdao.com by xxxx"‡ |
-| signature verification failed | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. Caused by user debugging or hack. | do not run the tokenscript for this token | default rendering + label "invalid signature" |
+| conflict tokenscript | a signature is found in tsml and an xml file is found, both file has the same origins that cover the token | do not run the tokenscript for this token | default rendering + label "conflict tokenscript" |
+| signature verification failed | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. 3 Caused by user debugging or hack. | do not run the tokenscript for this token | default rendering + label "invalid signature" |
 | not valid | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | an error banner says 'xxx.xml is not valid'. If in debug mode, the message is in **wallet screen**. Otherwise, the message is on the TokenIconified and TokenView† |
 | in an unsupported outdated format | signature verified, file valid against 𝑎 schema we know of (historical), but on the schema current app supports | attempt to download a new tokenscript; if fail, do not run the tokenscript for this token | use default rendering with a label that says the tokenscript is outdated |
 
