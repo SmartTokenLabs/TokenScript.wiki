@@ -9,7 +9,7 @@ Possible status of TokenScript files.
 | conflict tokenscript | a signature is found in tsml and an xml file is found, both file has the same origins that cover the token | do not run 𝑒𝑖𝑡ℎ𝑒𝑟 tokenscript for this token | type 2: label "conflict tokenscript" |
 | bad signature | 1) a signature is found in xml or tsml but failed verification 2) a signature is missing in tsml. (Caused by user debugging or hack) | do not run the tokenscript for this token | type 2: label "invalid signature" |
 | bad TokenScript | invalid against the namespace it is in  (meaning we should ship 2019/04, 2019/05.... schemas) | do not run the tokenscript (unsure which token it is about) | exception type 'xxx.xml is not valid', the message is in **wallet screen**. If in debug mode,  with validation errors. |
-| old tokenscript | A tokenscript in an unsupported old namespace found in the app private storage. If, instead, it is found in the app directory in debug mode, treat it as "bad tokenscript" | do not run the tokenscript for this token | type 1: a label that says the tokenscript is outdated. The label is clickable to let user try to upgrade it by enquiring the repo server |
+| old tokenscript | A tokenscript in an unsupported old namespace found in the app private storage. If, instead, it is found in the app directory in debug mode, treat it as "bad tokenscript" | do not run the tokenscript for this token | type 2: a label that says the tokenscript is outdated. The label is clickable to let user try to upgrade it by enquiring the repo server |
 
 
 
