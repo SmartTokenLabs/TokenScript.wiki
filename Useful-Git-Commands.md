@@ -6,6 +6,7 @@ Imagine that you are working on a branch called: `wonderful-feature` which was f
 * [Pull Latest Commits into master While Working On Another Branch](#pull-latest-commits-into-master-while-working-on-another-branch)
 * [Rebase Your Branch](#rebase-your-branch)
 * [Forced Push](#forced-push)
+* [Someone forced pushed. What should I do](#someone-forced-pushed)
 * [Commit as Another Person](#commit-as-another-person)
 
 # rebase master
@@ -101,6 +102,45 @@ Don't force push a branch to a remote repo which another person is working on wi
 
 ### Why
 This is really useful after getting feedback from a PR review session. You can fix your local branch after the review, rebase locally, then force push to keep history clean.
+
+# Someone Forced Push
+
+e.g. we are working on feature-branch, which has been fetched from a remote repo (called origin)
+
+```
+git checkout feature-branch
+```
+
+local feature-branch is A-B-C-D (D is the newest commit)
+remote feature-branch is A-B-C-D
+
+I make some changes and commit them:
+
+local feature-branch is A-B-C-D-E-F
+
+I try to push with `git push origin feature-branch` and find that the remote repo history has changed.
+
+remote feature-branch is A-B-C'-D'
+
+Note that my commits are E and F. They are made on top of D. Remember the hash `D`.
+
+Fetch the changes first (note: fetch, not pull, which is fetch+merge):
+
+```
+git fetch origin feature-branch
+```
+
+so origin/feature-branch is now: A-B-C'-D'
+
+Rebase the changes (this is where you use the hash D):
+
+```
+git rebase --onto origin/feature-branch D feature-branch
+```
+
+feature-branch is now: A-B-C'-D'-E'-F'
+
+The command basically says "move changes made in feature-branch which are based on D to be on top of origin/feature-branch". origin/feature-branch mirrors remote
 
 # Commit as Another Person
 ```
