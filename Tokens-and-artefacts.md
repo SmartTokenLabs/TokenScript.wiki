@@ -132,6 +132,6 @@ For example, this filter matches the artefact:
 
 The following filter also matches the artefact:
 
-    (!(allowedAction=drive)(allowedAction=refuel))
+    (&(allowedAction=drive)(allowedAction=refuel))
 
 Notice that filters use Polish notation to be parsed into abstract syntax tree with less gas. When artefacts are in the payload, the smart contract has to go through them with either pre-compiled filter or take the filter from another artefact or token attribute value.
