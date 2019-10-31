@@ -4,7 +4,7 @@ This is source material that can be incorporated to TokenScript's Oasis repo onc
 
 # Artifact and Tokens
 
-This article serves to tell the difference between a token (defined with a `<token>` element) and artifacts (defined with a `<data>` element). I will start by giving examples and end with a definition.
+This article serves to tell the difference between a token (defined with a `<token>` element) and artefacts (defined with a `<data>` element). I will start by giving examples and end with a definition.
 
 Imagine a token with these attributes:
 
@@ -40,7 +40,7 @@ Let's move to a more advanced scenario of objects derived from the original CarT
     "maturity": 2020-09-09
     }
 
-The two cases (authorisation and *CollateralisedDebtObligation* token) look alike, but this time the new thing is called a token, not an artifact. There are 2 reasons.
+The two cases (authorisation and *CollateralisedDebtObligation* token) look alike, but this time the new thing is called a token, not an artefact. There are 2 reasons.
 
 First, authorisation is an artifact depending on the *CarToken*. It doesn't have to affect the status of the *CarToken*. For example, on Alice's mobile phone, the authorisations can be displayed below the car token in a list. Alice can authorise her entire family to use the car with several authorisations or a multi-user authorisation.
 
@@ -59,7 +59,7 @@ Therefore it can be used to affect the available actions of a *CarToken*, since 
 
     !(collateralised=TRUE)
 
-The second difference is that AuthorisationToUse has no actions. For example, it can't be traded. When the user Bob have an authorisation, he didn't see *authorisation* token next to the car token, but just the CarToken, with its permitted actions listed. If Alice sends Bob a second authorisation, maybe because the first is expiring, Bob doesn't see two distinct *AuthorisationToken* each with a *CarToken* in it; instead, Bob sees just one Token, with expiry extended.
+The second difference is that AuthorisationToUse has no actions. For example, it can't be traded. When the user Bob has an authorisation, he didn't see *authorisation* token next to the car token, but just the CarToken, with its permitted actions listed. If Alice sends Bob a second authorisation, maybe because the first is expiring, Bob doesn't see two distinct *AuthorisationToken* each with a *CarToken* in it; instead, Bob sees just one Token, with expiry extended.
 
 An authorisation would be a token, if it represents a lease. This is the case when the authorisation is obtained through a transaction, that is, Bob paid to obtain a lease of the car. The lease might even be transferrable.
 
@@ -72,7 +72,27 @@ But not every object derived from a CarToken can be a token. Transfer of ownersh
     "EventTransactionId", 0x83480327027503...03082FF # also an Operational Attribute
     }
 
-Even if the Transfer of ownership event has a 1-to-1 relationship with another token, e.g. *StampDuty* token, and that the event's properties coincides with the attributes of that token, the event is still an artifact and the StampDuty still a token, not the same thing. The event artifact only exists in the scope of the token, while the *StampDuty* token has its own scope. (It also does not *have to* inherit the event's properties). This relationship is similar to how a SalesOffer artifact, which has price information, from the view of blockchain, has a 1-to-1 relationship with the SalesContract token, which is created by the buyer sending a transaction with SalesOffer artifact as payload, and every *SalesOffer* artifact property becomes a *SalesContract* token attribute, they are still two different thing.
+Even if the Transfer of ownership event has a 1-to-1 relationship with another token, e.g. *StampDuty* token, and that the event's properties coincide with the attributes of that token, the event is still an artifact and the StampDuty still a token, not the same thing. The event artefact only exists in the scope of the token, while the *StampDuty* token has its own scope. (It also does not *have to* inherit the event's properties). This relationship is similar to how a SalesOffer artefact, which has price information, from the view of blockchain, has a 1-to-1 relationship with the SalesContract token, which is created by the buyer sending a transaction with SalesOffer artefact as payload, and every *SalesOffer* artefact property becomes a *SalesContract* token attribute, they are still two different thing.
 
 Conclusion:
-![Venn Diagram of Artifacts and Tokens](https://github.com/AlphaWallet/TokenScript/raw/ens/doc/img/artifacts%2Btokens.svg)
+![Venn Diagram of Artifacts and Tokens](https://github.com/AlphaWallet/TokenScript/raw/master/doc/img/artefact%2Btoken.svg)
+
+# Filters
+
+Filters are used to selecting artefacts and tokens. In the above examples, we used filters a few times:
+
+    rego=4JHLC
+
+    VIN=KL3TA48E9EB541191
+
+    !(collateralised=TRUE)
+
+Unlike structured query language like SQL, a filter does not specify what to do when the filtering is done. For example, when an attribute sources data from an event origin:
+
+    <ts:ethereum event="NameRegistered" filter="owner=$ownerAddress" value="name"/>
+
+- the filter selects artefacts. There might be one or more event that fit the bill.
+- an implicit rule drops earlier events (this rule is specific to <ethereum> tag) and leaves the last one
+- the specified property, in this case `name`, has its value used for the value of the attribute
+
+As you can see, in TokneScript, a filter can be used on events (to filter events), or it can be used as the condition for actions. Or, it can be used as values of properties, in which case it either expresses a search or specifies which token an artefact (signed message or event) is about. By today's NFT convention, you can imagine "tokenID=0xca6abbe9d7f11422cb6ca7629fbf6fe9efb1c621f71ce8f02b9f2a230097404f" being the most frequently used filter when it is used as a property.
