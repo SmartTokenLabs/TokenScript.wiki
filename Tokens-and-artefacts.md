@@ -2,7 +2,7 @@ This is source material that can be incorporated to TokenScript's Oasis repo onc
 
 ----
 
-# Artifact and Tokens
+# Artefact and Tokens
 
 This article serves to tell the difference between a token (defined with a `<token>` element) and artefacts (defined with a `<data>` element). I will start by giving examples and end with a definition.
 
@@ -12,7 +12,7 @@ Imagine a token with these attributes:
      "objectClass": "CarToken",
      "ownerAddress": "0xdecafbad",
      "colour": "red",
-     "rego": "4JHLC"
+     "rego": "4JHLC",
      "VIN": "KL3TA48E9EB541191"
     }
 
@@ -89,11 +89,15 @@ Filters are used to selecting artefacts and tokens. In the above examples, we us
 
 Unlike structured query language like SQL, a filter does not specify what to do when the filtering is done. For example, when an attribute sources data from an event origin:
 
-    <ts:ethereum event="NameRegistered" filter="owner=$ownerAddress" value="name"/>
+    <ts:attribute-type id="name" syntax="1.3.6.1.4.1.1466.115.121.1.15">
+      <ts:origins>
+        <ts:ethereum event="NameRegistered" filter="label=${tokenID}" value="name"/>
+      </ts:origins>
+    </ts:attribute-type>
 
-- the filter selects artefacts. There might be one or more event that fit the bill.
-- an implicit rule drops earlier events (this rule is specific to <ethereum> tag) and leaves the last one
-- the specified property, in this case `name`, has its value used for the value of the attribute
+- the filter `label=${tokenID}` selects artefacts. In this case, only one is expected to be sifted through.
+- should there be more than one, name will be a multi-valued (ordered) attribute, like `allowed` shown before.
+- find the specified property, in this case `name`, whose value is used for the value of the attribute.
 
 As you can see, in TokneScript, a filter can be used on events (to filter events), or it can be used as the condition for actions. Or, it can be used as values of properties, in which case it either expresses a search or specifies which token an artefact (signed message or event) is about. By today's NFT convention, you can imagine something like "tokenID=0xca6abbe9d7f11422cb6ca7629fbf6fe9efb1c621f71ce8f02b9f2a230097404f" being the most frequently used filter when it is used as a property (e.g. when someone floats an order to sell a kitty by tokenID).
 
@@ -101,14 +105,13 @@ As you can see, in TokneScript, a filter can be used on events (to filter events
 
 In TokenScript filter we do not distinguish between the two forms of multi-value expressions (observe the last property):
 
-
     {
      "objectClass": "AuthorisationToUse",
      "car": "rego=4JHLC",
      "user": "Bob",
      "start": 2019-09-09,
      "end": 2019-09-10,
-     "allowedAction": ["drive", "refuel", "service", "park", "locate"],
+     "allow": ["drive", "refuel", "service", "park", "locate"]
     }
 
 and
@@ -119,11 +122,11 @@ and
      "user": "Bob",
      "start": 2019-09-09,
      "end": 2019-09-10,
-     "allowedAction": "drive",
-     "allowedAction": "refuel",
-     "allowedAction": "service",
-     "allowedAction": "park",
-     "allowedAction": "locate"],
+     "allow": "drive",
+     "allow": "refuel",
+     "allow": "service",
+     "allow": "park",
+     "allow": "locate"
     }
 
 For example, this filter matches the artefact:
@@ -133,5 +136,7 @@ For example, this filter matches the artefact:
 The following filter also matches the artefact:
 
     (&(allowedAction=drive)(allowedAction=refuel))
+
+The distinction between a set and an ordered list is incomprehensible to millennium developers and potentially create issues with signed data. Recognising that, multi-valued attributes are always ordered-multi-valued attributes.
 
 Notice that filters use Polish notation to be parsed into abstract syntax tree with less gas. When artefacts are in the payload, the smart contract has to go through them with either pre-compiled filter or take the filter from another artefact or token attribute value.
