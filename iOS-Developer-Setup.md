@@ -1,11 +1,9 @@
 # Tools
 
-* AppCode
+* AppCode (along with Xcode)
 * Reveal
 * Charles
 * xScope
-
-# Use AppCode (along with Xcode)
 
 # Xcode
 
