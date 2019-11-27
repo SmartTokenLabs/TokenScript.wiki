@@ -8,6 +8,7 @@ Imagine that you are working on a branch called: `wonderful-feature` which was f
 * [Forced Push](#forced-push)
 * [Someone forced pushed. What should I do](#someone-forced-pushed)
 * [Commit as Another Person](#commit-as-another-person)
+* [Ignoring Changes to a File](#ignoring-changes-to-a-file)
 
 # rebase master
 
@@ -149,3 +150,36 @@ git commit --author="Hwee-Boon Yar <hboon@motionobj.com>"
 
 ### Why?
 Useful if you are working on another person's machine
+
+
+# Ignoring Changes to a File
+
+```
+git update-index --assume-unchanged AlphaWallet/Settings/Types/Constants+Credentials.swift
+```
+
+Changes to this file in the local repo will be ignored.
+
+This will undo it:
+
+```
+git update-index --no-assume-unchanged AlphaWallet/Settings/Types/Constants+Credentials.swift
+```
+
+Note that files whose changes are ignored is restricted to the current repo only. If it is cloned or pushed, the ignore list is not brought over.
+
+This is a useful alias to add to `~/.gitconfig`:
+
+```
+[alias]
+  ignored = !git ls-files -v | grep "^[[:lower:]]"
+```
+
+Then you can run this to get the list of files that have their changes ignored by git:
+
+```
+git ignored
+```
+
+### Why?
+Useful if you want to replace things like API credentials locally, but don't want to commit and push upstream.
