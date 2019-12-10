@@ -1,8 +1,10 @@
-There are two uses of <event> element.
+There are 3 uses of <event> element.
 
-1. One or more token attribute's value might either be affected by a blockchain event or have its value origin  from that event.
+1. One or more token attribute's value might either be affected by a blockchain event or have its value origin from that event.
 
 2. As the user assemble a transaction, the user-agent anticipates and observes an event to evaluate if the transaction was successfully done.
+
+3. For a multi-step process (think a betting game), the event indicate that a game can proceed on and related players need to act.
 
 Considerations.
 
