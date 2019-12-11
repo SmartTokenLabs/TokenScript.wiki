@@ -6,4 +6,4 @@ For another example, a subway token represents the right to display an ad in the
 
 There might be 4 `<order>` elements which allow the instances of the tokens to be ordered by hour-of-the-day, duration, subway-name, date.
 
-It goes closely together with `<group>` element.
+It goes closely together with `<group>` element, which is important for backpacks (see [[General Nomenclature]] for backpack)
