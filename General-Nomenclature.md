@@ -61,6 +61,10 @@ A smart account might have any of these features:
 - Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
 - Deadman's switch - the money is redeemable by a beneficiary if not touched 3 years.
 
+### Backpack
+
+The concept is about lots of small tokens which are usually used in one single context. Take Diablo (PC Game) for example, its backpack has weapons, armours, runes and diamonds. Some of them might be usable in other games, but a set of them are used in one journey (say, Diablo). Such a set is a backpack.
+
 ### Token Enclave
 
 It probably should be called Token VM instead. We are not fixed on the term. It's the runtime environment of TokenScript when it runs in a web context.
