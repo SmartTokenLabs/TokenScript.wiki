@@ -48,3 +48,38 @@ Traditional (X.509) certificates is a subset of attestations. An attestation can
 Here is an example of how the two can be used together. Alice wishes to send 3 ethers to Bob, but he doesn't know Bob's Ethereum address. She signs a message authorising whoever can prove that he is Bob to redeem 3 Ether from her wallet (a contract). That is an attestation. Bob acquires a certificate from an authority, binding his identity to an Ethereum address. He can then use the attestation from Alice, plus his own certificate, to redeem the money from Alice's wallet.
 
 The example simply illustrates the concept of attestation and certificate. In reality, such a protocol has to be [modified to be used anonymously](https://github.com/AlphaWallet/blockchain-attestation/blob/master/use-cases/email-address-attestation.md).
+
+### Smart Account (Smart Contract Wallet)
+
+Again smart account is not smart. It simply has richer and rigid functions and security holes that come with them, thanks to being driven by a smart contract.
+
+A smart account might have any of these features:
+
+- Authorisation - user authorises someone to take money from his Smart Contract Wallet.
+- Deligation - user chooses some smart contract or someone to trade for him.
+- Security Policies - take threshold policy for example. A user configures a threshold so that transactions beyond the threshold require 𝑛 days of delay or 3rd party signature or the use of a hardware wallet.
+- Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
+- Deadman's switch - the money is redeemable by a beneficiary if not touched 3 years.
+
+### Token Enclave
+
+It probably should be called Token VM instead. We are not fixed on the term. It's the runtime environment of TokenScript when it runs in a web context.
+
+
+It is called enclave because it is a secure zone not belong to the web page that uses it.
+
+- The JavaScript on the web can't inspect the memory of the enclave. Instead, it communicates with the enclave through an API available to JavaScript.
+
+- The JavaScript can't feed information into the enclave. Instead, the enclave takes information from attestations, blockchain nodes and whitelisted data sources.
+
+The use-cases of token enclave will be a page of its own on tokenscript.org. For one example, it's safe to generate a zero-knowledge proof of a token or a token attribute inside the enclave so the proof can be used on the website. If this is done in traditional javascript, the website would have had access to the data itself, making zero-knowledge proof a moot point.
+
+The token enclave can potentially run in a hardware security enclave as well. For now, it's a concept not implemented yet.
+
+### MishMesh (TokenScript integration)
+
+Again a concept that we have not properly named. A website might offer a TokenScript for the purpose of constructing a transaction securely. The logic for the construction of such transactions might be signed by different vendors in different TokenScripts. It's possible for the website to produce a MishMesh as long as the signature is done in such fine way that sections of TokenScripts are signed, it's possible to produce a MishMesh TokenScript without invalidating any of the signatures. It's useful for DvP transactions.
+
+### DvP Security
+
+Security measurements for DvP transactions usually require Merklised payload. It worth an article of its own.
