@@ -51,7 +51,7 @@ The example simply illustrates the concept of attestation and certificate. In re
 
 ### Smart Account (Smart Contract Wallet)
 
-Again smart account is not smart. It simply has richer and rigid functions and security holes that come with them, thanks to being driven by a smart contract.
+Again smart account is not smart. It simply has richer and rigid functions and security risks that come with them, thanks to being driven by a smart contract.
 
 A smart account might have any of these features:
 
