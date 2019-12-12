@@ -1,6 +1,6 @@
 This page is about TokenScript concepts, Mobile-wallet-specific stuff goes to [[Mobile Wallet Nomenclature]]
 
-### Token Negotiation ###
+### [[Token Negotiation]] ###
 
 If a web service supports multiple tokens, or that it only supports one token, and a user has multiple instances of it, Token Negotiation is the process of finding the match. Token here is a broad word. It also covers the matching of attestations.
 
