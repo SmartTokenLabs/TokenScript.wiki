@@ -6,3 +6,5 @@ Elements:
 Concepts:
 
 [[General Nomenclature]]
+
+*  [[Token Negotiation]]
