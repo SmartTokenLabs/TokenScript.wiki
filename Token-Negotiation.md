@@ -1,8 +1,6 @@
 
 ## Minimum example:
 
-### 
-
 | Without token negotiation  | With token negotiation |
 | :------------- |:-------------|
 | Website: Provide email address, we will email you the report.<br/>User: type in the email address.<br/>Website: Good. Now we sent you a verification code. Type the code here. | Website: Provide email address, we will email you the report.<br/> User: use an email address attestation (as a token).<br/>Website: Report sent.|
