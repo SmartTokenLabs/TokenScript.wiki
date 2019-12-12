@@ -15,7 +15,7 @@ Another example would be the same BWS website allowing the user to check out wit
 
 ### Token Cards and Action Cards
 
-A card has one or more `<view>` or `<audible>`. As a rule of thumb, design for those with good eyes and provide `<audible>` when TokenScript grews big enough that accessibility is relevant. One of the `<view>` can be an iconified view.
+A card has one or more `<view>` or `<audible>`. As a rule of thumb, design for those with good eyes and provide `<audible>` when TokenScript grows big enough that accessibility is relevant. One of the `<view>` can be an iconified view.
 
 An action card either produces a blockchain transaction or an attestation. A token card just renders a token or an attestation.
 
@@ -25,9 +25,9 @@ For example, Alice, a car owner, has a Car token with a "lend" action, which is 
 
 ### Express of trust
 
-A TokenScript can be signed by one or more entities or trusted by one or more entities. By signing, it is associated with an identity. Currently, we relax the requirement to allow web certificate, which is typically not supposed to be used in Signing, to sign a tokenscript, indicating that the tokenscript is authored by a certain website's team. AlphaWallet-issued TokenScripts are signed with a DV certificate with higher authenticity, as a 3rd-party has verified the organisation (AlphaWallet Pty Ltd).
+A TokenScript can be signed by one or more entities or trusted by one or more entities. By signing, it is associated with an identity. Currently, we relax the requirement to allow web certificate, which is typically not supposed to be used in Signing, to sign a TokenScript, indicating that the TokenScript is authored by a certain website's team. AlphaWallet-issued TokenScripts are signed with a DV certificate with higher authenticity, as a 3rd-party has verified the organisation (AlphaWallet Pty Ltd).
 
-The signing of tokenscript does not indicate the tokenscript has anything to do with the very token for which it is providing essential security functions (e.g. forming a transaction). That part is dealt with Express-of-Trust.
+The signing of TokenScript does not indicate the TokenScript has anything to do with the very token for which it is providing essential security functions (e.g. forming a transaction). That part is dealt with Express-of-Trust.
 
 An express-of-trust is a normal Ethereum transaction coming from a token contract's deploying address, showing that the same person who deployed the token contract trusts the TokenScript. The recipient address is one that is calculated from the TokenScript's DigestValue. The amount can be anything, normally zero but any ether sent in that transaction is considered a tip to the TokenScript project. More in the [document](https://github.com/AlphaWallet/TokenScript/blob/master/doc/authenticity.md)
 
@@ -56,7 +56,7 @@ Again smart account is not smart. It simply has richer and rigid functions and s
 A smart account might have any of these features:
 
 - Authorisation - user authorises someone to take money from his Smart Contract Wallet.
-- Deligation - user chooses some smart contract or someone to trade for him.
+- Delegation - user chooses some smart contract or someone to trade for him.
 - Security Policies - take threshold policy for example. A user configures a threshold so that transactions beyond the threshold require 𝑛 days of delay or 3rd party signature or the use of a hardware wallet.
 - Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
 - Deadman's switch - the money is redeemable by a beneficiary if not touched 3 years.
@@ -76,7 +76,7 @@ It is called enclave because it is a secure zone not belong to the web page that
 
 - The JavaScript can't feed information into the enclave. Instead, the enclave takes information from attestations, blockchain nodes and whitelisted data sources.
 
-The use-cases of token enclave will be a page of its own on tokenscript.org. For one example, it's safe to generate a zero-knowledge proof of a token or a token attribute inside the enclave so the proof can be used on the website. If this is done in traditional javascript, the website would have had access to the data itself, making zero-knowledge proof a moot point.
+The use-cases of token enclave will be a page of its own on tokenscript.org. For one example, it's safe to generate a zero-knowledge proof of a token or a token attribute inside the enclave so the proof can be used on the website. If this is done in traditional JavaScript, the website would have had access to the data itself, making zero-knowledge proof a moot point.
 
 The token enclave can potentially run in a hardware security enclave as well. For now, it's a concept not implemented yet.
 
