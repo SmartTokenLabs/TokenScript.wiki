@@ -6,7 +6,7 @@ If a web service supports multiple tokens, or that it only supports one token, a
 
 ### Token Cards and Action Cards
 
-A card has one or more `<view>` or `<audible>`. As a rule of thumb, design for those with good eyes and provide `<audible>` when TokenScript grows big enough that accessibility is relevant. One of the `<view>` can be an iconified view.
+A card has one or more `<view>` or `<audible>`. One of the `<view>` can be an iconified view. `<audible>` is to be implemeneted for accessibility.
 
 An action card either produces a blockchain transaction or an attestation. A token card just renders a token or an attestation.
 
