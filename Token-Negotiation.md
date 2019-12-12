@@ -29,3 +29,17 @@
 
 † Behind the scene, the website declares it accepts a list of tokens including subscription token.
 ‡ Behind the scene, the website declares it accepts a list of tokens for payment.
+
+## Filter
+
+On 1st Jan 2018, BWS, a website, requires the buyer to be over 18 years old. It request an identity attestation:
+
+    (&(|(objectClass=DriverLicence))(objectClass=Passport))(valid>=2018101)(birthDate<20000101))
+
+That is a filter which means: one of Driver's licence, NSW Photo Card and Passport can be used on the website, as long as it isn't expired on that day, and has a birthDate earlier than 18 years ago.
+
+Note that the filter only describes what tokens can be used on the web page, it doesn't dictate whether or not the website should halt the process until a matching token is supplied. In this example, the website halts since it's a legal requirement. But later on the same website, it could provide a filter so the visitor can use American Express membership token, and it would not halt the checkout flow if the user doesn't have such a token.
+
+## The website's reaction
+
+In the above example, the reaction is simply allowing the purchase to continue. There are more complicated cases. For example, if you use an American Express credit card, the price is $10 off for $100 minimum spent.
