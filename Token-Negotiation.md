@@ -3,7 +3,7 @@
 
 | Without token negotiation  | With token negotiation |
 | :------------- |:-------------|
-| Website: Provide email address, we will email you the report.<br/>User: type in the email address.<br/>Website: Good. Now we sent you a verification code. Type the code here. | Website: Provide email address, we will email you the report.<br/> User: use an email address attestation (as a token).<br/>Website: Report sent.|
+| Website: Provide an email address, we will email you the report.<br/>User: type in the email address.<br/>Website: Good. Now we sent you a verification code. Type the code here. | Website: Provide an email address, we will email you the report.<br/> User: use an email address attestation (as a token).<br/>Website: Report sent.|
 
 ## Elaborate example (5 tokens used in one process)
 
@@ -40,4 +40,6 @@ Note that the filter only describes what tokens can be used on the web page, it 
 
 ## The website's reaction
 
-In the above example, the reaction is simply allowing the purchase to continue. There are more complicated cases. For example, if you use an American Express credit card, the price is $10 off for $100 minimum spent.
+- In the above example, the reaction is simply allowing the purchase to continue. There are more complicated cases. For example, if you use an American Express membership token, the price is $10 off for $100 minimum spent.
+
+- A website should be designed to allow the user to test the use of a token. e.g. the user can activate the American Express membership token and see if the price is changed (hopefully lower), then deactivate it to proceed on. In many cases, the token's effect is not finalised until used on a transaction.
