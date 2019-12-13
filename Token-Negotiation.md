@@ -9,7 +9,7 @@
 
 1. User access Nier: Automata website.
 2. Website: you have to be over 18 years old.
-3. The user provides a zero-knowledge proof of age through an **identity attestation**.
+3. The user provides a cryptographic proof of age through an **identity attestation**.
 4. The website displays a list of products and prices.†
 5. The user uses a **subscription token**.
 6. The website refreshes (or partially refreshes) with the price for subscribers.
