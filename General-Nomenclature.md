@@ -22,24 +22,6 @@ The signing of TokenScript does not indicate the TokenScript has anything to do 
 
 An express-of-trust is a normal Ethereum transaction coming from a token contract's deploying address, showing that the same person who deployed the token contract trusts the TokenScript. The recipient address is one that is calculated from the TokenScript's DigestValue. The amount can be anything, normally zero but any ether sent in that transaction is considered a tip to the TokenScript project. More in the [document](https://github.com/AlphaWallet/TokenScript/blob/master/doc/authenticity.md)
 
-### Data object
-
-Data useful for transactions and attestations. If a data-object is signed, it's called an attestation. A data object is either used as an attestation (therefore signed) or in a transaction (therefore also signed). Work is in progress to use it to replace ABI in DvP transactions for security reasons (more on that later). Since signed-data can't be altered without invalidating the signature, it has to stand the test of time and interoperability challenges. Since it often consumes gas it also needs to be small.
-
-A data object typically starts with an objectClass, for reuse purpose.
-
-### Attestations
-
-Attestations are signed Data Objects. If defined looser, it refers to anything that is signed, since signing is the act of attesting something. If defined stricter, it has two variations: pure attestation, which cannot be transferred, and convertible attestations, which can be converted into a blockchain token and thus is transferrable. Identity attestation belongs to the former category, while Ticket attestation - attesting to one's right to enter a football venue - belongs to the latter.
-
-### Certificates
-
-Traditional (x.509) certificates are a subset of attestations. An attestation can attest to anything, while a certificate attests to a public key. One can have an attestation that contains no public key (nor other forms of it like Ethereum address), but a certificate must contain a public key.
-
-Here is an example of how the two can be used together. Alice wishes to send 3 ethers to Bob, but he doesn't know Bob's Ethereum address. She signs a message authorising whoever can prove that he is Bob to redeem 3 Ether from her wallet (a contract). That is an attestation. Bob acquires a certificate from an authority, binding his identity to an Ethereum address. He can then use the attestation from Alice, plus his own certificate, to redeem the money from Alice's wallet.
-
-The example simply illustrates the concept of attestation and certificate. In reality, such a protocol has to be [modified to be used anonymously](https://github.com/AlphaWallet/blockchain-attestation/blob/master/use-cases/email-address-attestation.md).
-
 ### Smart Account (Smart Contract Wallet)
 
 Again smart account is not smart. It simply has richer and rigid functions and security risks that come with them, thanks to being driven by a smart contract.
