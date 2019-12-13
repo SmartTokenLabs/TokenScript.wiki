@@ -9,7 +9,7 @@
 
 1. User access Nier: Automata website.
 2. Website: you have to be over 18 years old.
-3. The user provides a cryptographic proof of age through an **identity attestation**.
+3. The user provides cryptographic proof of age through an **identity attestation**.
 4. The website displays a list of products and prices.†
 5. The user uses a **subscription token**.
 6. The website refreshes (or partially refreshes) with the price for subscribers.
@@ -19,9 +19,9 @@
 10. The website refreshes (or partially refreshes) with the price in Gamer Credit.
 11. The user clicks to use a **mate-rate voucher**.
 12. The website refreshes (or partially refreshes) with the mate-rate applied.
-13. The user clicks to ues **AusPost Prime** for delivery.
+13. The user clicks to use **AusPost Prime** for delivery.
 14. The website refreshes (or partially refreshes) to show delivery fee being deducted (also the delivery address is no longer needed as AusPost Prime can provide that).
-15. The user hit "Pay" and signs the transaction.
+15. The user hit "Pay" and signs the transaction. It depends on business whether or not all the 5 tokens (attestation counted in) are used in the very transaction.
 16. The website waits for the transaction and displays the result.
 
 
