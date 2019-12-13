@@ -1,6 +1,6 @@
 A Smart Account is a smart contract whose address is the owner of assets and tokens.
 
-Again smart account is not smart. It simply has richer and rigid functions and security risks that come with them, thanks to being driven by a smart contract.
+Just like Smart Contracts are not smart, Smart Accounts are not smart either. We simply took a "bow to the people" approach in naming. A smart account does have richer and rigid functions and security risks that come with them, thanks to being driven by a smart contract.
 
 A smart account might have any of these features:
 
