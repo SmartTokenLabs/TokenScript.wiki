@@ -34,7 +34,7 @@ On 1st Jan 2018, BWS, a website, requires the buyer to be over 18 years old. It 
 
     (&(|(objectClass=DriverLicence))(objectClass=Passport))(valid>=2018101)(birthDate<20000101))
 
-That is a filter which means: one of Driver's licence, NSW Photo Card and Passport can be used on the website, as long as it isn't expired on that day, and has a birthDate earlier than 18 years ago.
+That is a filter which means: either Driver's licence and Passport can be used on the website, as long as it isn't expired on that day, and has a birthDate earlier than 18 years ago.
 
 Note that the filter only describes what tokens can be used on the web page, it doesn't dictate whether or not the website should halt the process until a matching token is supplied. In this example, the website halts since it's a legal requirement. But later on the same website, it could provide a filter so the visitor can use American Express membership token, and it would not halt the checkout flow if the user doesn't have such a token.
 
