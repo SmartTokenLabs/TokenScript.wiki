@@ -20,7 +20,7 @@
 11. The user clicks to use a **mate-rate voucher**.
 12. The website refreshes (or partially refreshes) with the mate-rate applied.
 13. The user clicks to ues **AusPost Prime** for delivery.
-14. The website refreshes (or partially refreshes) to show delivery fee being deducted (also address is no longer needed as AusPost Prime can provide that).
+14. The website refreshes (or partially refreshes) to show delivery fee being deducted (also the delivery address is no longer needed as AusPost Prime can provide that).
 15. The user hit "Pay" and signs the transaction.
 16. The website waits for the transaction and congratulates the use.
 
