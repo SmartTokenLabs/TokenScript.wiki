@@ -3,7 +3,7 @@
 
 Data objects are data used in signed transactions, in smart contract output (e.g. Ethereum Event), and in attestations.
 
-A data object is either used as an attestation (therefore signed) or in a transaction (therefore also signed). Work is in progress to use it to replace ABI in DvP transactions for security reasons (more on that later). Since signed-data can't be altered without invalidating the signature, it has to stand the test of time and interoperability challenges. Since it often consumes gas it also needs to be small.
+A data object is either used as an attestation (therefore signed) or in a transaction (therefore also signed). Work is in progress to use it to replace ABI in DvP transactions for security reasons (more in [[DvP Security]]). Since signed-data can't be altered without invalidating the signature, it has to stand the test of time and interoperability challenges. Since it often consumes gas it also needs to be small.
 
 **Objects** need a **Schema** – the schema could be a unique registered number, or often in standards, a variable-length URI, typically with a version or date included
 https://standardschema.org/car-loan-system/2019-11 or …/v2
