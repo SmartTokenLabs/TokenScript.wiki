@@ -16,7 +16,7 @@ An **Attestation** is an **Data Object** with a **Signature**. If defined looser
 
 ### Certificates
 
-Traditional (x.509) certificates are **a subset of attestations**. An attestation can attest to any **Data Object**, while a certificate attests to *a public key*. One can have an attestation that contains no public key (nor other forms of it like Ethereum address), for example a bid ("I'm willing to buy a cryptokitty with blue eyes at $30 each, valid till tomorrow"), but a certificate *must* contain a public key because it is what a certificate attests to.
+Traditional (x.509) certificates are **a subset of attestations**. An attestation can attest to any **Data Object**, while a certificate attests to *a public key*. One can have an attestation that attests to no public key (nor other forms of it like Ethereum address), for example, in a bid ("I'm willing to buy a cryptokitty with blue eyes at $30 each, valid till tomorrow"), but a certificate *must* contain a public key because it is what a certificate attests to.
 
 Here is an example of how the two can be used together. Alice wishes to send 3 ethers to Bob, but he doesn't know Bob's Ethereum address. She signs a message authorising whoever can prove that he is Bob to redeem 3 Ether from her wallet (a contract). That is an attestation. Bob acquires a certificate from an authority, binding his identity to an Ethereum address. He can then use the attestation from Alice, plus his own certificate, to redeem the money from Alice's wallet.
 
