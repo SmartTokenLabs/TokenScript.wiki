@@ -1,18 +1,12 @@
 This page is about TokenScript concepts, Mobile-wallet-specific stuff goes to [[Mobile Wallet Nomenclature]]
 
-### [[Token Negotiation]] ###
+| Term          | Definition    | 
+| ------------- |-------------|
+| [[Token Negotiation]]     | If a web service supports multiple tokens, or that it only supports one token, and a user has multiple instances of it, Token Negotiation is the process of finding the match. Token here is a broad word. It also covers the matching of attestations. | 
+| [[Token Cards and Action Cards]] | Context-based container for code and UI to perform an action or render a token      | 
+| Backpack | The concept is about lots of small tokens which are usually used in one single context. Take Diablo (PC Game) for example, its backpack has weapons, armours, runes and diamonds. Some of them might be usable in other games, but a set of them are used in one journey (say, Diablo). Such a set is a backpack.   | 
+| DvP Security | Security measurements for DvP transactions (e.g. Merklised payload)|
 
-If a web service supports multiple tokens, or that it only supports one token, and a user has multiple instances of it, Token Negotiation is the process of finding the match. Token here is a broad word. It also covers the matching of attestations.
-
-### Token Cards and Action Cards
-
-A card has one or more `<view>` or `<audible>`. One of the `<view>` can be an iconified view. `<audible>` is to be implemeneted for accessibility.
-
-An action card either produces a blockchain transaction or an attestation. A token card just renders a token or an attestation.
-
-A token can have as many token cards as its contexts, and limitless action cards. Most action-cards are only used by the token's owners, but a token-card doesn't assume the context being in the user's wallet.
-
-For example, Alice, a car owner, has a Car token with a "lend" action, which is an action-card. Alice uses it to produce an attestation "AuthorisationToUse" to Bob. That AuthorisationToUse would cause the car token to be rendered in Bob's wallet context (Bob can see it in his own wallet), which is a token-card.
 
 ### Smart Account (Smart Contract Wallet)
 
@@ -25,10 +19,6 @@ A smart account might have any of these features:
 - Security Policies - take threshold policy for example. A user configures a threshold so that transactions beyond the threshold require 𝑛 days of delay or 3rd party signature or the use of a hardware wallet.
 - Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
 - Deadman's switch - the money is redeemable by a beneficiary if not touched 3 years.
-
-### Backpack
-
-The concept is about lots of small tokens which are usually used in one single context. Take Diablo (PC Game) for example, its backpack has weapons, armours, runes and diamonds. Some of them might be usable in other games, but a set of them are used in one journey (say, Diablo). Such a set is a backpack.
 
 ### Token Enclave
 
@@ -49,6 +39,4 @@ The token enclave can potentially run in a hardware security enclave as well. Fo
 
 Again a concept that we have not properly named. A website might offer a TokenScript for the purpose of constructing a transaction securely. The logic for the construction of such transactions might be signed by different vendors in different TokenScripts. It's possible for the website to produce a MishMesh as long as the signature is done in such fine way that sections of TokenScripts are signed, it's possible to produce a MishMesh TokenScript without invalidating any of the signatures. It's useful for DvP transactions.
 
-### DvP Security
 
-Security measurements for DvP transactions usually require Merklised payload. It worth an article of its own.
