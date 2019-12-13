@@ -4,7 +4,7 @@ Just like Smart Contracts are not smart, Smart Accounts are not smart either. We
 
 A smart account might have any of these features:
 
-- Authorisation - user authorises someone to take money from his Smart Contract Wallet.
+- Authorisation - user authorises someone to take money from his Smart Contract Wallet. (authorisation is [[attestation|Data Object, Attestation, Certificate]])
 - Delegation - user chooses some smart contract or someone to trade for him.
 - Security Policies - take threshold policy for example. A user configures a threshold so that transactions beyond the threshold require 𝑛 days of delay or 3rd party signature or the use of a hardware wallet.
 - Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
