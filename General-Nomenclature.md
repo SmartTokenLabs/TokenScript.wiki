@@ -6,37 +6,7 @@ This page is about TokenScript concepts, Mobile-wallet-specific stuff goes to [[
 | [[Token Cards and Action Cards]] | Context-based container for code and UI to perform an action or render a token      | 
 | Backpack | The concept is about lots of small tokens which are usually used in one single context. Take Diablo (PC Game) for example, its backpack has weapons, armours, runes and diamonds. Some of them might be usable in other games, but a set of them are used in one journey (say, Diablo). Such a set is a backpack.   | 
 | DvP Security | Security measurements for DvP transactions (e.g. Merklised payload)|
-
-
-### Smart Account (Smart Contract Wallet)
-
-Again smart account is not smart. It simply has richer and rigid functions and security risks that come with them, thanks to being driven by a smart contract.
-
-A smart account might have any of these features:
-
-- Authorisation - user authorises someone to take money from his Smart Contract Wallet.
-- Delegation - user chooses some smart contract or someone to trade for him.
-- Security Policies - take threshold policy for example. A user configures a threshold so that transactions beyond the threshold require 𝑛 days of delay or 3rd party signature or the use of a hardware wallet.
-- Account Recovery - user chooses a few friends or authorities to assign the account ownership to a new key pair.
-- Deadman's switch - the money is redeemable by a beneficiary if not touched 3 years.
-
-### Token Enclave
-
-It probably should be called Token VM instead. We are not fixed on the term. It's the runtime environment of TokenScript when it runs in a web context.
-
-
-It is called enclave because it is a secure zone not belong to the web page that uses it.
-
-- The JavaScript on the web can't inspect the memory of the enclave. Instead, it communicates with the enclave through an API available to JavaScript.
-
-- The JavaScript can't feed information into the enclave. Instead, the enclave takes information from attestations, blockchain nodes and whitelisted data sources.
-
-The use-cases of token enclave will be a page of its own on tokenscript.org. For one example, it's safe to generate a zero-knowledge proof of a token or a token attribute inside the enclave so the proof can be used on the website. If this is done in traditional JavaScript, the website would have had access to the data itself, making zero-knowledge proof a moot point.
-
-The token enclave can potentially run in a hardware security enclave as well. For now, it's a concept not implemented yet.
-
-### MishMesh (TokenScript integration)
-
-Again a concept that we have not properly named. A website might offer a TokenScript for the purpose of constructing a transaction securely. The logic for the construction of such transactions might be signed by different vendors in different TokenScripts. It's possible for the website to produce a MishMesh as long as the signature is done in such fine way that sections of TokenScripts are signed, it's possible to produce a MishMesh TokenScript without invalidating any of the signatures. It's useful for DvP transactions.
-
+| [[Smart Account]] | Smart Contract Wallet. A smart contract that acts as the owner of a user's assets and tokens, and holder of Ethers |
+| [[Token Enclave]] | A virtual machine that interacts with a web to provide token functions and token security |
+| [[MishMesh]] | A way to create a TokenScript out of segments of many other tokenScripts without invalidating the signature |
 
