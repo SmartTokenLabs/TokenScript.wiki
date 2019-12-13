@@ -3,9 +3,7 @@ Elements:
 * [[element:event]]
 * [[element:order]]
 
-Concepts:
-
-[[General Nomenclature]]
+Concepts: ([[General Nomenclature]] has a table of definitions)
 
 * [[Token Negotiation]]
 * [[Data Object, Attestation, Certificate]]
