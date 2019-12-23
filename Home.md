@@ -2,6 +2,8 @@ Elements:
 
 * [[element:event]]
 * [[element:order]]
+* [[element:view]]
+* [[element:view-iconified]]
 
 Concepts: ([[General Nomenclature]] has a table of definitions)
 
