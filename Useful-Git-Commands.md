@@ -155,7 +155,7 @@ Useful if you are working on another person's machine
 # Ignoring Changes to a File
 
 ```
-git update-index --assume-unchanged AlphaWallet/Settings/Types/Constants+Credentials.swift
+git update-index --skip-worktree AlphaWallet/Settings/Types/Constants+Credentials.swift
 ```
 
 Changes to this file in the local repo will be ignored.
@@ -163,7 +163,7 @@ Changes to this file in the local repo will be ignored.
 This will undo it:
 
 ```
-git update-index --no-assume-unchanged AlphaWallet/Settings/Types/Constants+Credentials.swift
+git update-index --no-skip-worktree AlphaWallet/Settings/Types/Constants+Credentials.swift
 ```
 
 Note that files whose changes are ignored is restricted to the current repo only. If it is cloned or pushed, the ignore list is not brought over.
@@ -172,7 +172,7 @@ This is a useful alias to add to `~/.gitconfig`:
 
 ```
 [alias]
-  ignored = !git ls-files -v | grep "^[[:lower:]]"
+  ignored = !git ls-files -v | grep "^S"
 ```
 
 Then you can run this to get the list of files that have their changes ignored by git:
