@@ -1,3 +1,5 @@
+[content on this wiki is outdated and severable parts are being moved to documents on tokenscript.org website]
+
 Elements:
 
 * [[element:event]]
