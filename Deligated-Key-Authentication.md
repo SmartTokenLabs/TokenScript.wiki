@@ -17,7 +17,7 @@ Delegated Key Authentication provides Web2 developers with a login and authentic
 When a user logs in on a website:
 The user's wallet derives a delegated signing key pair at the login by deriving it from their Ethereum address, using the website's domain name along with some high entropy randomness as the derivation factors.
 The website generates a challenge which the user answers by signing. At this point, the website acknowledges a user identified by the delegated public key, and it doesn't know the user's Ethereum address. Therefore it doesn't know the user's net-worth represented by the Ethereum balance (Privacy concern).
-If the user so chooses, the user can later submit its Ethereum address along with the necessary derivation factors, thus proving that they are the address owner. The website can verify the relationship between the delegated signing key and the user's Ethereum address.
+At a later point of time during the session, the user can choose to submit his or her Ethereum address along with the necessary derivation factors, thus proving that they are the address owner. The website can verify the relationship between the delegated signing key and the user's Ethereum address.
 
 This provides an "adaptive" identification method. For example, a user who visits an e-commerce website to buy some products would, at first, not want to be identified but still desires convenient login based on their Ethereum key. Later, when the user starts to be interested in the community discussion, they can submit their Ethereum address, and prove, through a personal Ethereum signature, that they have always been the owner of that Ethereum address and that the delegated signing keys were constructed based on this, for exactly this website.
 
