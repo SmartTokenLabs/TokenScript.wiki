@@ -2,15 +2,15 @@ Deligated Auth Key method
 
 # Overview
 
-Deligated Key Authentication provides Web2 developers with an Ethereum login and authentication method that is password-less. It will use the same set of APIs that Web2 developers are already familiar with. This method is superior to logging in through signing a message with an Ethereum key because of the following reasons.
+Deligated Key Authentication provides Web2 developers with a login and authentication method that is based on Ethereum and is password-less. It will use the same set of APIs that Web2 developers are already familiar with. This method is superior to logging in through signing a message with an Ethereum key because of the following reasons.
 
-**1. Privacy**: Users can *either* login **anonymously** *or* bind the login session with an Ethereum Address / ENS name. If the user logins in anonymously, the website does not learn the user's Ethereum address. If later the user chooses to identify themselves with Eth Address or ENS name, they can do so without changing the session or authentication token.
+**1. Privacy**: Users can *either* a) login **anonymously** *or* b) bind the login session with an Ethereum Address / ENS name. If the user logins in anonymously, the website does not learn the user's Ethereum address. And during the session, if the user chooses to identify themselves with Eth Address or ENS name, they can do so without changing the session or authentication token.
 
-**Security**: The user's Ethereum key is not directly used. Instead, a deligated key is generated for each website and not shared between websites. This prevents man-in-the-middle attack, where a website forwards the login challenge from one site to another. If a device's login key is compromised, its Ethereum key is not leaked.
+**2. Security**: The user's Ethereum key is not directly used. Instead, a deligated key is generated for each website and not shared between websites. This prevents man-in-the-middle attack, where a website forwards the login challenge from one site to another. If a device's login key is compromised, its Ethereum key is not leaked.
 
-**User Experience**: The user, having logged in, can decide how long the session remain active (e.g. at home, longer sessions are allowed). The user doesn't need to do anything on the UI level, even if the website session times out and requires re-authentication; the authentication happens silently. This prevents modern-day awkwardness such as "session expired, please log in and restart whatever you are doing".
+**3. User Experience**: The user, having logged in, can decide how long the session remains active (e.g. at home, longer sessions are allowed). The user doesn't need to do anything on the UI level, even if the website session times out and requires re-authentication; the authentication happens silently. This prevents modern-day awkwardness such as "session expired, please log in and restart whatever you are doing".
 
-**Decentralised**: For a webserver to allow a user to log in, no other servers are involved. Except if ENS is used, a node is involved.
+**4. Decentralization**: No other servers are involved when a webserver allows users to log in using ETH Address. However if ENS is used, a node is involved.
 
 # Basic Mechanism
 
