@@ -2,7 +2,7 @@ Deligated Auth Key method
 
 # Overview
 
-Deligated Key Authentication provides Web2 developers with Ethereum password-less login authentication methods they are familiar with. It comes with the following advantages over logging in through signing a message with an Ethereum key.
+Deligated Key Authentication provides Web2 developers with Ethereum password-less login authentication, using a set of API that they are already familiar with. It comes with the following advantages over logging in through signing a message with an Ethereum key.
 
 **Privacy**: Users can either login **anonymously** or bind the login session with an Ethereum Address / ENS name. If the user logins in anonymously, the website does not learn the user's Ethereum address. If later the user chooses to identify themselves with Eth Address or ENS name, they can do so without changing the session or authentication token.
 
