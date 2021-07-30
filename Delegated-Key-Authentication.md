@@ -6,7 +6,7 @@ Delegated Key Authentication provides Web2 developers with a login and authentic
 
 **1. Privacy**: Users can *either* a) login **anonymously** *or* b) bind the login session with an Ethereum Address / ENS name. If the user logins in anonymously, the website does not learn the user's Ethereum address. And during the session, if the user chooses to identify themselves with Eth Address or ENS name, they can do so without changing the session or authentication token.
 
-**2. Security**: The user's Ethereum key is not directly used. Instead, a delegated key is generated for each website and not shared between websites. This prevents man-in-the-middle attack, where a website forwards the login challenge from one site to another. If a device's login key is compromised, its Ethereum key is not leaked.
+**2. Security**: The user's Ethereum key is not directly used. Instead, a delegated key is generated for each website and not shared between websites. This prevents man-in-the-middle attack, where a website forwards the login challenge from one site to another. By using one key per site, if deligated auth keys are compromised, its originating Ethereum key is not and safety of crypto assets are not affected.
 
 **3. User Experience**: The user, having logged in, can decide how long the session remains active (e.g. at home, longer sessions are allowed). The user doesn't need to do anything on the UI level, even if the website session times out and requires re-authentication; the authentication happens silently. This prevents modern-day awkwardness such as "session expired, please log in again".
 
