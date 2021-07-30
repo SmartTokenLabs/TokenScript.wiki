@@ -35,6 +35,12 @@ That is, the user computes the signature `a=sign(sk_r, (R,pk_r, d))` where `d` i
 
 If the user later wants to share their Ethereum identity with the third party site, they ask the site for a new unique challenge `c`. The user then computes a personal signature on this challenge and the value `R=G*r` using its private Ethereum key, that is `b=sign_sk(c, R)`. The user then shares `R`,`un`, `b` and `addr(pk)` with the third party site. The site then derives the user's candidate public key from `b` and checks that `pk_r=R+G*Keccak(addr(pk),domain,un)`. If so, it accepts the key the user has used with the site, `pk_r`, with the user's true Ethereum address `addr(pk)`.
 
-The crux is 1) the user both proves ownership of their Ethereum key by signing the challenge `c` provided by the third party site, 2) the thrid party site cannot brute-force the user's address due to the unpredictability in `un` and 3) the signing key the user has used with the third party site has been linked to their Ethereum address from the get-go. The latter is achieved since the user commits to the random parts of its site-specific key, through the value `R`.
+The crux is
+
+1. the user both proves ownership of their Ethereum key by signing the challenge `c` provided by the third party site;
+
+2. the thrid party site cannot brute-force the user's address due to the unpredictability in `un` and;
+
+3. the signing key the user has used with the third party site has been linked to their Ethereum address from the get-go. The latter is achieved since the user commits to the random parts of its site-specific key, through the value `R`.
 
 .... [nick and Weiwu working on it]
